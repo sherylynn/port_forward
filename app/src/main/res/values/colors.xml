@@ -1,19 +1,32 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="primary">#165DFF</color>
-    <color name="primary_dark">#0E42D2</color>
-    <color name="secondary">#4080FF</color>
-    <color name="secondary_dark">#165DFF</color>
-    <color name="accent">#FF7D00</color>
-    <color name="success">#00B42A</color>
-    <color name="error">#F53F3F</color>
-    <color name="warning">#FF7D00</color>
+    <!-- 主色调 - 蓝色系 -->
+    <color name="primary">#3B82F6</color>
+    <color name="primary_dark">#1E40AF</color>
+    <color name="primary_light">#60A5FA</color>
+    <color name="secondary">#6366F1</color>
+    <color name="secondary_dark">#4F46E5</color>
+
+    <!-- 状态颜色 -->
+    <color name="success">#10B981</color>
+    <color name="error">#EF4444</color>
+    <color name="warning">#F59E0B</color>
+    <color name="info">#3B82F6</color>
+
+    <!-- 基础色 -->
     <color name="black">#000000</color>
     <color name="white">#FFFFFF</color>
-    <color name="text_primary">#1D2129</color>
-    <color name="text_secondary">#4E5969</color>
-    <color name="text_tertiary">#86909C</color>
-    <color name="bg_page">#F5F6F7</color>
-    <color name="bg_card">#FFFFFF</color>
-    <color name="divider">#E5E6EB</color>
+
+    <!-- 暗色主题 - 背景层级 -->
+    <color name="bg_page">#0F172A</color>
+    <color name="bg_card">#1E293B</color>
+    <color name="bg_elevated">#334155</color>
+
+    <!-- 暗色主题 - 文字层级 -->
+    <color name="text_primary">#F1F5F9</color>
+    <color name="text_secondary">#94A3B8</color>
+    <color name="text_tertiary">#64748B</color>
+
+    <!-- 分隔线 -->
+    <color name="divider">#334155</color>
 </resources>

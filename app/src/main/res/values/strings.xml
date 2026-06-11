@@ -26,6 +26,10 @@
     <string name="task_deleted">任务已删除</string>
     <string name="confirm_delete">确认删除</string>
     <string name="confirm_delete_message">确定要删除这个转发任务吗？</string>
+    <string name="copy_and_save">复制并另存</string>
+    <string name="select_action">选择操作</string>
+    <string name="copy_task_name_hint">请输入新任务名称</string>
+    <string name="task_copied">任务已复制</string>
     <string name="ip_format_error">IP 地址格式不正确</string>
     <string name="port_range_error">端口范围 1-65535</string>
     <string name="service_running">端口转发服务运行中</string>

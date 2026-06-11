@@ -7,6 +7,7 @@ import android.os.Build;
 import android.os.Bundle;
 import android.util.Log;
 import android.view.View;
+import android.widget.EditText;
 import android.widget.Toast;
 
 import androidx.activity.result.ActivityResultLauncher;
@@ -139,13 +140,54 @@ public class MainActivity extends AppCompatActivity implements TaskAdapter.OnTas
 
     @Override
     public void onTaskLongClick(PortForwardTask task) {
+        String[] options = {
+            getString(R.string.copy_and_save),
+            getString(R.string.delete)
+        };
         new AlertDialog.Builder(this)
-            .setTitle(R.string.confirm_delete)
-            .setMessage(R.string.confirm_delete_message)
-            .setPositiveButton(R.string.delete, (dialog, which) -> {
-                database.deleteTask(task.getId());
+            .setTitle(R.string.select_action)
+            .setItems(options, (dialog, which) -> {
+                if (which == 0) {
+                    showCopyDialog(task);
+                } else {
+                    new AlertDialog.Builder(this)
+                        .setTitle(R.string.confirm_delete)
+                        .setMessage(R.string.confirm_delete_message)
+                        .setPositiveButton(R.string.delete, (d, w) -> {
+                            database.deleteTask(task.getId());
+                            loadTasks();
+                            Toast.makeText(this, R.string.task_deleted, Toast.LENGTH_SHORT).show();
+                        })
+                        .setNegativeButton(R.string.cancel, null)
+                        .show();
+                }
+            })
+            .show();
+    }
+
+    private void showCopyDialog(PortForwardTask task) {
+        final android.widget.EditText input = new android.widget.EditText(this);
+        input.setHint(R.string.copy_task_name_hint);
+        input.setText(task.getName() + " - 副本");
+
+        new AlertDialog.Builder(this)
+            .setTitle(R.string.copy_and_save)
+            .setView(input)
+            .setPositiveButton(R.string.save, (dialog, which) -> {
+                String newName = input.getText().toString().trim();
+                if (newName.isEmpty()) {
+                    newName = task.getName() + " - 副本";
+                }
+                PortForwardTask newTask = new PortForwardTask(
+                    newName,
+                    task.getRemoteIp(),
+                    task.getRemotePort(),
+                    task.getLocalPort(),
+                    task.getProtocol()
+                );
+                database.addTask(newTask);
                 loadTasks();
-                Toast.makeText(this, R.string.task_deleted, Toast.LENGTH_SHORT).show();
+                Toast.makeText(this, R.string.task_copied, Toast.LENGTH_SHORT).show();
             })
             .setNegativeButton(R.string.cancel, null)
             .show();
